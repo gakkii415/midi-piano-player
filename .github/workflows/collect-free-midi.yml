@@ -1,0 +1,42 @@
+name: 無料MIDIの収集・検証
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/collect_free_midi.py'
+      - '.github/workflows/collect-free-midi.yml'
+permissions:
+  contents: write
+concurrency:
+  group: free-midi-collection
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 無料MIDIを照合して直接取得を確認
+        run: python3 scripts/collect_free_midi.py
+      - name: MIDI再生アプリの構文・必須検査
+        run: |
+          python3 .github/mandatory.py --base eca0df14b818f8c492e5fc46ff675ee87e5bf999 --fix
+          python3 .github/mandatory.py --base eca0df14b818f8c492e5fc46ff675ee87e5bf999
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          s=Path("index.html").read_text()
+          Path("/tmp/note-lane.js").write_text(re.search(r"<script>([\s\S]*?)</script>", s).group(1))
+          PY
+          node --check /tmp/note-lane.js
+      - name: 検証済みの曲一覧を反映
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog.json index.html
+          if ! git diff --cached --quiet; then
+            git commit -m '無料MIDIの検証済み曲一覧を更新'
+            git push origin main
+          fi
