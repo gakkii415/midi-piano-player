@@ -1,0 +1,24 @@
+[
+  {
+    "id": "hana",
+    "title": "花に亡霊",
+    "artist": "ヨルシカ",
+    "type": "remote",
+    "desc": "無料MIDI・ピアノ独奏",
+    "url": "https://huggingface.co/datasets/Hayeonbang/PIAST/resolve/main/piast_yt/midi/soLq4DuKfDQ.mid",
+    "source": "https://github.com/Hayeonbang/PIAST",
+    "credit": "PIAST (Bang et al., 2024) / CC BY-NC 4.0",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  {
+    "id": "summer",
+    "title": "Summer",
+    "artist": "久石譲",
+    "type": "remote",
+    "desc": "無料MIDI・ピアノ独奏",
+    "url": "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1/resolve/main/MIDI/2024-09-05_20-46-25.mid",
+    "source": "https://huggingface.co/datasets/PianoVAM/PianoVAM_v1",
+    "credit": "PianoVAM v1.2 (Kim et al.) / CC BY-NC 4.0",
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/"
+  }
+]
